@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Услуги 1С: настройка, внедрение и сопровождение | EFSOL</title><meta content="Услуги по настройке, доработке, внедрению и сопровождению 1С. Автоматизация бизнес-процессов, интеграции и аутстаффинг. Получите оценку работ." name="description"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><style>:root{--ink:#20201f;--muted:#64645f;--paper:#fff;--soft:#f5f5f2;--line:#e1e1dc;--yellow:#ffdf00;--dark:#222222;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:500 16px/1.65 Montserrat,Arial,sans-serif}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #be9b00;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(38px,4.6vw,65px);font-weight:800;max-width:810px}
+h2{font-size:clamp(30px,3.4vw,46px);font-weight:750;max-width:850px}
+h3{font-size:22px;font-weight:700}
+p{margin-top:14px}
+small,.small{font-size:14px;color:var(--muted)}
+.wrap{width:min(1200px,calc(100% - 64px));margin:auto}
+.section{padding:120px 0}
+.soft{background:var(--soft)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.065em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.lead{font-size:20px;line-height:1.6;max-width:820px;color:var(--muted);margin:20px 0 0}
+.header{border-bottom:1px solid var(--line);background:white}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.brand{font-weight:800;font-size:32px;letter-spacing:-.09em;text-decoration:none;line-height:1}
+.brand span{background:var(--yellow);padding:4px 8px;display:inline-block;margin-right:5px;letter-spacing:-.08em}
+.nav{display:flex;gap:24px;font-size:14px;align-items:center}
+.nav a{text-decoration:none;font-weight:600}
+.nav a:hover{text-decoration:underline}
+.btn{cursor:pointer;border:0;background:var(--yellow);color:#171717;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 26px;min-height:54px;border-radius:7px;transition:background .18s,transform .18s}
+.btn:hover{background:#f0cf00;transform:translateY(-1px)}
+.btn.secondary{border:1px solid #bdbdb7;background:white}
+.btn.secondary:hover{background:var(--soft)}
+.btn.dark{background:#222;color:white}
+.btn.dark:hover{background:#404040}
+.hero{padding:84px 0 64px;background:linear-gradient(140deg,#fff 55%,#faf9f4)}
+.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:55px;align-items:center}
+.hero .lead{font-size:19px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.micro{font-size:14px;margin-top:16px;color:var(--muted)}
+.hero-visual{position:relative;min-width:0;background:#242424;color:white;border-radius:22px;padding:28px;overflow:hidden}
+.hero-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 0,rgba(255,223,0,.16),transparent 50%);pointer-events:none}
+.hero-visual>*{position:relative}
+.visual-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#ccc}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block;margin-right:7px}
+.hub{margin:26px 0 15px;border-radius:14px;background:var(--yellow);color:#222;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hub strong{font-size:36px;line-height:1;letter-spacing:-.08em}
+.hub span{font-size:15px;font-weight:700;text-align:right;max-width:180px}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;padding-top:20px}
+.branch:before{content:"";position:absolute;top:0;height:12px;left:50%;border-left:1px solid #73736b}
+.node{padding:17px 13px;background:#353535;border:1px solid #4e4e4b;border-radius:10px;min-height:90px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;font-size:15px}
+.node b{color:#f9dc00;font-size:14px}
+.visual-footer{font-size:14px;color:#bdbdbd;margin-top:20px}
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.proof-item{border-right:1px solid var(--line);padding:3px 20px 3px 0}
+.proof-item:last-child{border:0}
+.proof-item strong{font-size:30px;line-height:1.2;letter-spacing:-.05em;display:block}
+.proof-item span{font-size:14px;color:var(--muted)}
+.grid{display:grid;gap:16px;margin-top:38px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:27px;min-width:0}
+.card h3{margin-top:16px}
+.card p{font-size:15px;color:var(--muted)}
+.card .index{font-size:14px;color:var(--muted);font-weight:700}
+.icon{width:42px;height:42px;background:#fff4aa;border-radius:10px;display:grid;place-items:center}
+.icon svg{width:24px;height:24px;stroke:#272727;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card.feature{background:var(--dark);color:white;border:0}
+.card.feature p{color:#d1d1cc}
+.card.feature .index{color:var(--yellow)}
+.plainlink{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.config-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.config{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;align-items:start}
+.config strong{font-size:18px;line-height:1.4}
+.config p{font-size:14px;color:var(--muted);margin-top:8px}
+.config a{margin-top:12px;font-size:14px;font-weight:700}
+.config.other{background:#fff7bc;border-color:#f2d94a}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.stack{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:18px;border-bottom:1px solid var(--line);padding:18px 0}
+.step:first-child{padding-top:0}
+.step:last-child{border:0}
+.step .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-size:16px;font-weight:800}
+.step h3{font-size:20px}
+.step p{color:var(--muted);font-size:15px;margin-top:8px}
+.quote{margin-top:30px;padding:24px;border-left:4px solid var(--yellow);background:#fff;font-weight:600;font-size:17px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.price-card{background:white;border:1px solid var(--line);border-radius:16px;padding:30px}
+.price-card h3{font-size:25px}
+.price-card .amount{font-size:38px;font-weight:800;letter-spacing:-.06em;line-height:1.2;margin-top:20px}
+.price-card p{font-size:15px;color:var(--muted)}
+.price-card .btn{margin-top:24px}
+.package{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0;font-size:16px}
+.package strong{font-size:19px;white-space:nowrap}
+.packages{margin-top:14px}
+.price-card .small{margin-top:16px}
+.checklist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.checklist li{position:relative;padding-left:24px;font-size:15px}
+.checklist li:before{content:"✓";position:absolute;left:0;color:#7d6900;font-weight:800}
+.dark-section{background:#222;color:white}
+.dark-section .lead,.dark-section .eyebrow{color:#c4c4bf}
+.dark-section .card{background:#303030;border-color:#484848}
+.dark-section .card p{color:#d0d0ca}
+.dark-section .card .index{color:#ffdf00}
+.faq{max-width:900px;margin-top:32px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:28px;font-weight:500;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);font-size:16px;max-width:790px;padding-right:20px}
+.cta{padding:100px 0;background:var(--yellow)}
+.cta .wrap{display:grid;grid-template-columns:1fr .78fr;gap:65px;align-items:center}
+.cta .lead{color:#333}
+.cta .card{padding:30px}
+.form{display:grid;gap:13px;margin-top:18px}
+.form label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.form input,.form textarea,.form select{width:100%;padding:12px 13px;border:1px solid #ccc;border-radius:6px;background:white;color:#222;font-size:15px;min-height:46px}
+.form textarea{min-height:92px;resize:vertical}
+.form .consent{display:flex;align-items:flex-start;gap:9px;color:#666;font-weight:500;font-size:14px}
+.form .consent input{width:18px;min-height:18px;flex:none;margin-top:3px}
+.form .btn{width:100%}
+.demo-note{font-size:14px;color:#666;margin-top:10px}
+.foot{padding:30px 0;font-size:14px;color:var(--muted)}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+.modal{border:0;border-radius:18px;padding:30px;max-width:520px;width:calc(100% - 28px);max-height:90vh;overflow:auto;box-shadow:0 20px 100px #0004}
+.modal::backdrop{background:#0009}
+.close{float:right;background:none;border:0;font-size:28px;cursor:pointer;line-height:1}
+.modal h2{font-size:28px;margin-top:12px}
+.modal .lead{font-size:15px}
+.status{font-size:14px;background:#f5f5f2;padding:12px;border-radius:8px}
+.status[hidden]{display:none}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}
+.section{padding:80px 0}
+.hero-grid{gap:28px;grid-template-columns:1.1fr .9fr}
+.nav{gap:12px}
+.nav a:nth-child(3){display:none}
+.card{padding:22px}
+.split{gap:35px}
+.cta .wrap{gap:30px}}
+@media(max-width:740px){.hero-visual{min-height:auto;max-width:500px;width:100%;margin:auto;padding:22px}
+.branch{grid-template-columns:1fr 1fr}
+.node{min-height:82px;font-size:14px}
+.hub strong{font-size:32px}
+.hub span,.visual-footer,.visual-head{font-size:13px}
+.wrap{width:calc(100% - 32px)}
+.section{padding:60px 0}
+.hero{padding:48px 0 44px}
+.header .wrap{min-height:64px}
+.nav{display:none}
+.header .btn{font-size:14px;padding:10px 13px;min-height:42px}
+.hero-grid,.split,.cta .wrap,.prices{grid-template-columns:1fr}
+.hero-grid{gap:30px}
+.grid.three,.config-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof-grid{grid-template-columns:1fr 1fr;gap:20px}
+.proof-item:nth-child(2){border:0}
+.proof-item strong{font-size:26px}
+.hero-visual{padding:20px}
+.lead,.hero .lead{font-size:17px}
+.cta{padding:60px 0}
+.card h3{font-size:20px}
+.config{padding:18px}
+.actions .btn{flex:1 1 200px}
+.section .grid{margin-top:28px}
+.cta .card{padding:22px}}
+@media(max-width:430px){.grid.three,.grid.two,.config-grid{grid-template-columns:1fr}
+.proof-item{padding-right:8px}
+.proof-item strong{font-size:24px}
+.brand{font-size:28px}
+.card,.price-card{padding:22px}
+.hub strong{font-size:31px}
+.node{min-height:80px}
+.modal{padding:20px}
+.package strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+.btn{transition:none}}
+.breadcrumb{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:16px 0 0}
+.hero-check{gap:8px}
+.hero-check li{font-weight:600}
+.hero .actions{margin-top:24px}
+.scope-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:32px}
+.scope-main,.scope-other{padding:30px;border-radius:16px}
+.scope-main{background:#fff6b8}
+.scope-other{background:var(--soft);border:1px solid var(--line)}
+.scope-main .btn{margin-top:26px}
+.scope-other .plainlink{margin-top:26px}
+.approach-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:36px}
+.approach-row{padding:24px 0;border-top:1px solid #505050;display:grid;grid-template-columns:40px 1fr;gap:8px 16px}
+.approach-row .index{color:var(--yellow);font-size:14px;font-weight:700;grid-row:1/3}
+.approach-row h3{font-size:21px}
+.approach-row p{grid-column:2;color:#d0d0ca;margin-top:0;font-size:15px}
+.rate-detail{font-weight:600}
+.case-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:36px}
+.case-feature{background:var(--soft);border-radius:16px;padding:32px}
+.case-label{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:12px}
+.case-metric{font-size:48px;font-weight:800;line-height:1.1;margin:24px 0 20px;letter-spacing:-.04em}
+.case-metric span{display:block;font-size:15px;font-weight:600;letter-spacing:0;margin-top:7px}
+.case-details p,.case-mini p{font-size:15px;color:var(--muted)}
+.case-side{display:grid;gap:20px}
+.case-mini{border:1px solid var(--line);padding:26px;border-radius:16px}
+.form .consent a{text-decoration:underline}
+.cta{padding:120px 0}
+@media(max-width:1000px){.cta{padding:80px 0}}
+@media(max-width:740px){.cta{padding:60px 0}
+.scope-grid,.approach-list,.case-grid{grid-template-columns:1fr}
+.scope-main,.scope-other,.case-feature,.case-mini{padding:22px}
+.approach-row{grid-template-columns:32px 1fr;gap:8px 10px}
+.hero-check li{font-size:15px}
+.case-metric{font-size:40px}}
+.hero{padding:120px 0 80px}
+.hero-actions{align-items:center}
+.hero-rate{display:grid;gap:2px}
+.hero-rate strong{font-size:20px}
+.hero-rate span{font-size:14px;color:var(--muted)}
+.department-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;margin-top:38px}
+.department{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:25px 0}
+.dept-number{font-size:15px;font-weight:800;color:#7a6900}
+.department p,.service-row p{font-size:16px;color:var(--muted)}
+.department .outcome{font-size:14px;color:var(--ink);margin-top:10px}
+.service-list{margin-top:38px;border-top:1px solid var(--line)}
+.service-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:38px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+
+
+
+.prices.prices-three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.prices-three .price-card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.prices-three .price-card p{margin-top:0}
+.prices-three .price-card .amount{font-size:clamp(26px,3vw,38px);margin:12px 0 0}
+.prices-three .price-card .btn{margin-top:auto}
+.prices-three .checklist{margin:8px 0 16px}
+.estimate-note{border-top:1px solid var(--line);margin-top:30px;padding-top:24px;max-width:900px}
+.estimate-note p{font-size:15px;color:var(--muted)}
+.technical-note{padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.technical-note .wrap{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.technical-note p{font-size:14px;color:var(--muted);margin-top:5px}
+.technical-note .plainlink{margin-top:0;flex-shrink:0}
+@media(max-width:1000px){.hero{padding:80px 0}
+.prices.prices-three{grid-template-columns:1fr 1fr}
+.department-grid{column-gap:24px}
+.technical-note .wrap{align-items:flex-start;flex-direction:column;gap:12px}}
+@media(max-width:740px){.hero{padding:60px 0}
+.department-grid,.service-row,.prices.prices-three{grid-template-columns:1fr}
+.department{gap:8px;grid-template-columns:30px minmax(0,1fr)}
+.service-row{gap:16px;padding:22px 0}
+
+.hero-rate{margin-top:5px}
+.technical-note .plainlink{flex-shrink:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+.btn{transition:none}
+.btn:hover{transform:none}}
+:root{--yellow:#ffdf00;--soft:#f5f5f3;--line:#deded8;--ink:#222;--muted:#555650}
+.section{padding:120px 0}
+.wrap{width:min(1200px,calc(100% - 64px))}
+.eyebrow{letter-spacing:0;text-transform:none;font-weight:650;margin-bottom:13px;font-size:16px}
+.section h2{max-width:880px}
+.section .lead{max-width:850px;font-size:18px}
+.hero{background:#f4f4f0;padding:100px 0 95px;overflow:hidden}
+.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}
+.hero h1{font-size:clamp(39px,4.4vw,62px)}
+.hero .lead{font-size:18px;line-height:1.55}
+.hero-check{gap:8px}
+.hero-check li{font-weight:500}
+.hero .micro{margin-top:10px}
+.hero .plainlink{margin-top:15px}
+.vicon{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:12px;background:#ffec78;color:#242424;flex-shrink:0}
+.vicon svg{width:30px;height:30px}
+.proof{background:#242424;color:#fff;padding:36px 0;border:0}
+.proof-grid{gap:28px}
+.proof-item{border-color:#555;padding:3px 18px 3px 0}
+.proof-item strong{font-size:clamp(25px,2.5vw,36px);color:#ffe13b}
+.proof-item span{color:#e8e8e3;display:block;margin-top:7px}
+.department-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.department{display:flex;flex-direction:column;gap:17px;border:1px solid #e0e0d9;border-radius:13px;background:white;padding:25px 20px;min-width:0}
+.department h3{font-size:20px}
+.department p{font-size:15px;line-height:1.55}
+.department .outcome{border-top:1px solid #e9e9e3;padding-top:13px;margin-top:13px;font-size:14px;line-height:1.5}
+.department .outcome strong{color:#695900}
+.service-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border:0;margin-top:40px}
+.service-row{border:1px solid #deded8;border-radius:14px;padding:25px;display:flex;flex-direction:column;gap:15px;align-items:flex-start;min-width:0}
+.service-row h3{font-size:21px}
+.service-row p{font-size:15px;line-height:1.55}
+
+
+
+.integration-feature{margin-top:28px;border-radius:18px;padding:38px;background:#252525;color:white;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;overflow:hidden}
+.integration-copy h3{font-size:30px;max-width:470px}
+.integration-copy p{color:#e0e0db;font-size:16px;max-width:440px}
+.integration-copy .btn{margin-top:22px}
+.integration-map{height:260px;position:relative;min-width:0}
+.connectors{position:absolute;inset:0;width:100%;height:100%}
+.map-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:86px;height:86px;border-radius:18px;background:#ffdf00;color:#222;font-size:40px;font-weight:800;box-shadow:0 0 0 10px #ffdf0015}
+.map-node{position:absolute;width:112px;min-height:62px;border:1px solid #6a6a60;background:#383833;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:650;color:white;padding:8px;transform:translate(-50%,-50%)}
+.map-node .vicon{width:32px;height:32px;background:#4d4d43;color:#ffe45c;border-radius:6px}
+.map-node .vicon svg{width:21px;height:21px}
+.mn1{left:21%;top:19%}
+.mn2{left:79%;top:19%}
+.mn3{left:21%;top:81%}
+.mn4{left:79%;top:81%}
+.config-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.config{padding:23px;border-radius:12px;min-width:0}
+.config-mark{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;background:#fff1a1;border-radius:7px;line-height:1;margin-bottom:17px;min-height:42px}
+.config-mark span{font-weight:850;font-size:22px;letter-spacing:-.09em;color:#ac2020}
+.config-mark b{font-size:17px;font-weight:750;border-left:1px solid #ccb436;padding-left:7px;color:#252525}
+.config.other{background:#fff5b8}
+.config.other .config-mark{background:#ffe55d}
+.dark-section{background:#2a2a28}
+.approach-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.approach-row{display:flex;flex-direction:column;align-items:flex-start;gap:13px;border-top:1px solid #67665c;padding:22px 0 0}
+.approach-row .vicon{background:#44443b;color:#ffe34e}
+.approach-row h3{font-size:21px}
+.approach-row p{font-size:15px;line-height:1.55;color:#e2e2da}
+.process-layout .stack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:42px;position:relative}
+.process-layout .stack:before{content:"";position:absolute;left:5%;right:5%;top:29px;border-top:2px dashed #d1bb2f;z-index:0}
+.process-layout .step{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:0;border:0;background:transparent}
+.process-layout .step .num{height:60px;width:60px;font-size:24px;border:5px solid white;box-shadow:0 0 0 1px #e2d584}
+.process-layout .step h3{font-size:19px;line-height:1.25}
+.process-layout .step p{font-size:15px;line-height:1.5}
+.process-layout .actions{margin-top:20px}
+.price-card{position:relative;padding:28px 24px;border-radius:14px}
+.prices-three .price-card:first-child{background:#fff4a6;border-color:#ead264}
+.prices-three .price-card:first-child .btn{background:#282828;color:white}
+.prices-three .price-card:first-child .checklist li:before{color:#665600}
+.estimate-note{background:#fff;border:0;padding:22px;border-radius:10px;max-width:none}
+.case-feature{background:#f8e676;position:relative;overflow:hidden;padding:34px}
+.case-feature>*:not(.case-decoration){position:relative;z-index:1}
+.case-decoration{position:absolute;right:-30px;top:-45px;transform:rotate(-15deg);opacity:.13}
+.case-decoration .vicon{width:240px;height:240px;background:transparent}
+.case-decoration svg{width:220px;height:220px;stroke-width:1}
+.case-metric{font-size:66px}
+.case-mini .vicon{width:46px;height:46px;margin-bottom:10px}
+.case-mini .vicon svg{width:25px;height:25px}
+.case-mini{background:#f7f7f4}
+.faq-layout{display:grid;grid-template-columns:1.6fr .8fr;gap:50px;align-items:start;margin-top:36px}
+.faq-layout .faq{margin-top:0;max-width:none}
+.faq-callout{background:white;border:1px solid #e0e0d8;border-radius:13px;padding:26px;margin-top:8px}
+.faq-callout h3{margin-top:15px}
+.faq-callout p{color:#555;font-size:15px}
+.faq-callout .btn{margin-top:20px;font-size:14px}
+.cta{background:#ffdf00}
+.cta .wrap>div:first-child:after{content:"1С";display:block;width:max-content;font-size:clamp(90px,16vw,210px);line-height:.9;letter-spacing:-.12em;color:#222;opacity:.09;font-weight:850;margin-top:40px}
+.cta .card{border:0;box-shadow:0 12px 40px #6b590018}
+.technical-note{background:#fff}
+.foot{background:#f6f6f3}
+.hero-visual{position:relative;min-width:0;background:#242424;color:white;border-radius:24px;padding:28px;overflow:hidden;box-shadow:0 14px 40px #00000014;min-height:505px;display:flex;flex-direction:column;justify-content:flex-start}
+.hero-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 0,rgba(255,223,0,.16),transparent 50%);pointer-events:none}
+.hero-visual>*{position:relative}
+.visual-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#ccc}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block;margin-right:7px}
+.hub{margin:26px 0 15px;border-radius:14px;background:var(--yellow);color:#222;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hub strong{font-size:36px;line-height:1;letter-spacing:-.08em}
+.hub span{font-size:15px;font-weight:700;text-align:right;max-width:180px}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;padding-top:20px}
+.branch:before{content:"";position:absolute;top:0;height:12px;left:50%;border-left:1px solid #73736b}
+.node{padding:17px 13px;background:#353535;border:1px solid #4e4e4b;border-radius:10px;min-height:95px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;font-size:15px}
+.node b{color:#f9dc00;font-size:14px}
+.visual-footer{font-size:14px;color:#bdbdbd;margin-top:20px}
+@media(max-width:1050px){.hero-visual{min-height:455px;}
+.section,.cta,.hero{padding:80px 0}
+.wrap{width:calc(100% - 48px)}
+.hero-grid{gap:25px}
+.department-grid,.config-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.approach-list{gap:20px}
+.process-layout .stack{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.process-layout .stack:before{display:none}
+.faq-layout{gap:24px}
+.proof-item strong{font-size:26px}}
+@media(max-width:740px){.section,.cta,.hero{padding:60px 0}
+.wrap{width:calc(100% - 32px)}
+.hero-grid{grid-template-columns:1fr;gap:32px}
+.hero .lead,.section .lead{font-size:16px}
+.proof-grid{grid-template-columns:1fr 1fr;gap:20px}
+.proof-item strong{font-size:25px}
+.proof-item:nth-child(2){border:0}
+.department-grid,.service-list,.config-grid,.approach-list{gap:12px}
+.department,.service-row,.config{padding:19px}
+.integration-feature{grid-template-columns:1fr;padding:24px;gap:8px}
+.integration-copy h3{font-size:25px}
+.integration-map{height:235px}
+.map-node{width:104px}
+.process-layout .stack{grid-template-columns:1fr;gap:22px}
+.process-layout .step{flex-direction:row;gap:15px}
+.process-layout .step .num{flex-shrink:0;width:48px;height:48px;font-size:19px}
+.faq-layout{grid-template-columns:1fr}
+.case-metric{font-size:50px}
+.cta .wrap>div:first-child:after{display:none}
+.approach-list{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.hero-visual{padding:18px;border-radius:18px}
+.branch{grid-template-columns:1fr}
+.branch:before{display:none}
+.hub{padding:18px}
+.hub strong{font-size:28px}
+.hub span{font-size:13px;max-width:130px}
+.node{min-height:72px;padding:14px 12px}
+.department-grid,.service-list,.config-grid,.approach-list{grid-template-columns:1fr}
+.department{display:grid;grid-template-columns:48px 1fr;gap:14px}
+.department .vicon{width:48px;height:48px}
+.department .vicon svg{width:27px;height:27px}
+.config-mark{margin-bottom:13px}
+.integration-feature{padding:20px}
+.map-node{width:89px;font-size:12px;gap:4px;padding:5px}
+.map-node .vicon{width:24px;height:24px}
+.map-node .vicon svg{width:16px;height:16px}
+.map-center{width:66px;height:66px;font-size:32px}
+.integration-map{height:200px}
+.proof-item strong{font-size:22px}
+.case-feature{padding:24px}
+.faq-callout{padding:22px}}
+/* v6: compact responsive sections, service and cooperation diagrams */
+.hero{padding:84px 0 76px}.hero h1{font-size:clamp(40px,4.7vw,66px);max-width:660px}.hero .lead{font-size:19px;max-width:650px}.hero-visual{min-height:0;justify-content:center;padding:28px}.hero-check{grid-template-columns:1fr;gap:8px}.hero .actions{margin-top:24px}.hero .plainlink{margin-top:16px}.visual-head,.visual-footer,.hub span,.node,.node b{font-size:14px}.proof-item span{font-size:14px}.section .lead{max-width:820px}.department{min-height:0}.department p{margin-top:9px}.department-grid{gap:12px}.config-grid{gap:10px}.config{min-height:0;padding:18px;display:flex;gap:8px}.config-mark{margin-bottom:0}.config strong{font-size:17px}.config a{margin-top:0}.approach-list{grid-template-columns:repeat(3,minmax(0,1fr))}.work-diagram{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);gap:12px;align-items:stretch;margin-top:36px}.work-step{border:1px solid var(--line);background:white;border-radius:16px;padding:25px;display:flex;flex-direction:column;gap:14px;min-width:0}.work-center{background:#ffdf00;border-color:#ffdf00}.work-role{font-size:14px;color:#5b5b54;font-weight:700}.work-step h3{font-size:22px}.work-step p{margin:0;font-size:15px;color:#393934}.work-tags{display:grid;gap:7px}.work-tags span{padding:9px 11px;border-radius:7px;background:#f2f2ef;font-size:14px}.work-bottom{margin-top:auto;border-top:1px solid #0002;padding-top:13px;font-size:14px;font-weight:700}.work-arrow{align-self:center;text-align:center;font-size:29px;font-weight:700;color:#68685f}.work-report{background:#222;color:white;border-radius:16px;padding:24px;margin-top:14px;display:grid;grid-template-columns:1fr 1.6fr;gap:18px;align-items:center}.work-report strong{font-size:21px}.work-report p{font-size:14px;color:#ddd;margin-top:5px}.report-tags{display:flex;flex-wrap:wrap;gap:8px}.report-tags span{border:1px solid #666;padding:7px 11px;border-radius:6px;font-size:14px}.work-note{margin-top:16px}.prices.price-formats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.price-formats .price-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px}.price-formats .price-card:first-child{border:2px solid #d9b800;background:#fffbdf}.price-kicker{font-size:14px;color:#595951;font-weight:700}.price-formats .price-card h3{font-size:24px;min-height:55px}.price-formats .amount{font-size:clamp(30px,3vw,39px);margin:7px 0 0;white-space:nowrap}.price-formats .amount span{font-size:16px;letter-spacing:0;margin-left:5px}.price-formats .price-card p{margin:0}.price-formats .price-card .btn{margin-top:auto;width:100%;font-size:14px;padding:13px 10px}.price-formats .plainlink{margin:0}.tariff-details{margin-top:12px;border:1px solid var(--line);padding:18px 22px;border-radius:12px;background:white;scroll-margin-top:18px}.tariff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.tariff-grid>div{background:#f4f4f0;border-radius:8px;padding:15px;display:grid;gap:5px}.tariff-grid b{font-size:23px}.tariff-grid strong,.tariff-grid span{font-size:14px}.outstaff-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.outstaff-grid>div{background:#f4f4f0;border-radius:8px;padding:18px}.outstaff-grid p{padding-right:0}.case-grid{grid-template-columns:1fr 1fr;align-items:stretch}.case-side{display:flex}.case-side .case-mini{width:100%;display:flex;flex-direction:column;justify-content:center}.case-decoration{opacity:.18}.credentials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#deded8;border:1px solid #deded8;border-radius:12px;overflow:hidden;margin-top:18px}.credentials>div{background:#f6f6f2;padding:20px;display:grid;gap:6px}.credentials strong{font-size:21px}.credentials span,.credentials a{font-size:14px}.credentials a{font-weight:600}.case-label,.case-metric span,.map-node,.map-node span,.config-mark{font-size:14px}.map-node{min-width:0}.hero-visual .node{min-height:82px}.hero-visual .hub{margin-top:20px}.hero-visual .visual-footer{margin-top:16px}.technical-note{margin-top:0}.faq .faq-callout{min-width:0}
+@media(max-width:1050px){.hero{padding:80px 0}.prices.price-formats{grid-template-columns:1fr 1fr}.prices.price-formats .price-card:last-child{grid-column:1/-1}.work-diagram{gap:7px;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr)}.work-step{padding:17px}.hero-visual{min-height:0}}
+@media(max-width:740px){.hero,.section,.cta{padding:60px 0}.hero h1{font-size:clamp(36px,8vw,48px)}.hero .lead{font-size:16px}.hero-visual{width:100%;max-width:500px;padding:20px;min-height:0}.hero-visual .branch{grid-template-columns:1fr 1fr;gap:8px;padding-top:12px}.hero-visual .node{font-size:14px;min-height:67px;padding:11px}.hero-visual .hub{padding:16px;margin:15px 0 9px}.hero-visual .visual-footer{font-size:14px;line-height:1.4;margin-top:14px}.hero .plainlink{margin-top:10px}.hero-check{gap:5px;margin-top:14px}.hero .actions{margin-top:20px}.work-diagram{grid-template-columns:1fr;gap:8px}.work-arrow{transform:rotate(90deg);font-size:25px}.work-step{padding:20px}.work-report{grid-template-columns:1fr}.prices.price-formats{grid-template-columns:1fr}.prices.price-formats .price-card:last-child{grid-column:auto}.price-formats .price-card h3{min-height:0}.tariff-grid{grid-template-columns:1fr 1fr}.outstaff-grid{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.credentials{grid-template-columns:1fr}.approach-list{grid-template-columns:1fr}.config-grid{grid-template-columns:1fr 1fr}.config{padding:14px}.config strong{font-size:16px}.map-node,.map-node span{font-size:14px}.map-node{width:94px}.integration-map{height:240px}.report-tags span{font-size:14px}}
+@media(max-width:380px){.config-grid,.tariff-grid{grid-template-columns:1fr}.hero-visual .node{font-size:14px;overflow-wrap:anywhere}.hub span{max-width:125px}.map-node{width:88px;padding:6px 3px}.map-node .vicon{display:none}.map-center{width:58px;height:58px}.price-formats .price-card{padding:20px}.work-step h3{font-size:20px}.visual-head{font-size:14px}}
+
+/* v7: conversion sections */
+[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.scenario-layout{display:grid;grid-template-columns:1fr 1.12fr;gap:24px;margin-top:36px;align-items:stretch}.scenario-tabs{display:grid;gap:8px}.scenario-tab{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:white;border:1px solid var(--line);border-radius:10px;padding:17px 20px;font-size:16px;font-weight:650;color:var(--ink);cursor:pointer}.scenario-tab[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow)}.scenario-panel{background:#242424;color:white;border-radius:16px;padding:32px;height:100%;display:flex;flex-direction:column;align-items:start;justify-content:center}.scenario-panel .eyebrow,.scenario-panel p{color:#d0d0ca}.scenario-panel h3{font-size:28px;line-height:1.2}.scenario-result{border-top:1px solid #555;width:100%;margin:24px 0;padding-top:18px;display:grid;gap:4px}.scenario-result span{font-size:14px;color:#c8c8c5}.scenario-result strong{font-size:18px}.calc-box{margin:25px 0;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:30px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}.calc-options{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;border:0}.calc-options label{position:relative;cursor:pointer}.calc-options input{position:absolute;opacity:0;width:1px;height:1px}.calc-options span{display:block;border:1px solid #c9c9c3;background:white;border-radius:8px;padding:12px 16px;font-size:16px;font-weight:700}.calc-options input:checked+span{background:var(--yellow);border-color:#c5a900}.calc-options input:focus-visible+span{outline:3px solid #786900;outline-offset:3px}.calc-result{background:white;border-radius:12px;padding:26px;border:1px solid var(--line);min-width:0}.calc-result>span{font-size:16px;font-weight:650}.calc-result>strong{display:block;font-size:clamp(25px,3vw,40px);line-height:1.25;letter-spacing:-.04em;margin:8px 0}.calc-result p{font-size:15px;color:var(--muted);margin:0 0 20px}.calc-result .btn{width:100%}.evidence-grid,.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.evidence-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px}.evidence-rows{display:grid;grid-template-columns:1fr 1.2fr;gap:0 12px;margin:18px 0;font-size:14px}.evidence-rows>*{padding:11px 0;border-bottom:1px solid var(--line)}.evidence-rows b{font-weight:600}.estimate-steps{padding-left:22px;line-height:1.6;margin:18px 0;font-size:15px}.evidence-card .btn{margin-top:20px}.client-proof{margin:32px 0}.client-proof h3{font-size:20px}.client-logos{margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;background:white;padding:20px 12px;gap:16px;align-items:center}.client-logos>div{min-width:0;height:65px;display:flex;align-items:center;justify-content:center}.client-logos img{width:100%;height:100%;object-fit:contain;max-width:140px;filter:grayscale(1)}.portfolio-grid .case-mini{padding:24px}.credentials{grid-template-columns:repeat(4,minmax(0,1fr))}.price-kicker{line-height:1.4;font-size:14px}.price-card .btn{white-space:normal;text-align:center}.map-node{font-size:14px!important}.hero .hero-check li{font-size:15px}.hero .hero-check{gap:6px}
+@media(max-width:1000px){.client-logos{grid-template-columns:repeat(3,minmax(0,1fr))}.credentials{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-box{padding:24px}}
+@media(max-width:740px){.scenario-layout,.calc-box,.evidence-grid,.portfolio-grid{grid-template-columns:1fr;gap:14px}.scenario-layout{margin-top:24px}.scenario-panel{padding:23px}.scenario-panel h3{font-size:23px}.scenario-tab{padding:13px 15px;font-size:15px}.calc-box{padding:18px}.calc-result{padding:19px}.evidence-card{padding:20px}.client-logos{gap:10px;padding:12px}.client-logos>div{height:45px}.hero .hero-check li{font-size:14px}.calc-options span{padding:9px 12px}.map-node{font-size:14px!important}.credentials{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.client-logos{grid-template-columns:repeat(2,minmax(0,1fr))}.evidence-rows{grid-template-columns:1fr}.evidence-rows span{border:0;padding-bottom:2px}.evidence-rows b{padding-top:2px}.calc-result>strong{font-size:25px}.credentials{grid-template-columns:1fr}.map-node{font-size:14px!important}}
+</style><!-- Перед публикацией согласовать URL и обновить canonical, og:url и JSON-LD, если он изменится. В WordPress использовать SEO-плагин и не дублировать его теги. Добавить утвержденное OG-изображение из медиабиблиотеки. --><link href="https://efsol.ru/promo/1c-services/" rel="canonical"/><meta content="website" property="og:type"/><meta content="Услуги 1С: настройка, внедрение и сопровождение | EFSOL" property="og:title"/><meta content="Услуги по настройке, доработке, внедрению и сопровождению 1С. Автоматизация бизнес-процессов, интеграции и аутстаффинг. Получите оценку работ." property="og:description"/><meta content="https://efsol.ru/promo/1c-services/" property="og:url"/><meta content="EFSOL" property="og:site_name"/><meta content="ru_RU" property="og:locale"/><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://efsol.ru/#organization",
+      "name": "EFSOL",
+      "url": "https://efsol.ru/"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://efsol.ru/promo/1c-services/#service",
+      "name": "Услуги 1С для бизнеса",
+      "serviceType": "Настройка, доработка, внедрение, интеграция и сопровождение 1С",
+      "provider": {
+        "@id": "https://efsol.ru/#organization"
+      },
+      "url": "https://efsol.ru/promo/1c-services/",
+      "description": "Услуги по настройке, доработке, внедрению и сопровождению 1С. Автоматизация бизнес-процессов, интеграции и аутстаффинг. Получите оценку работ."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://efsol.ru/promo/1c-services/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://efsol.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Услуги 1С для бизнеса",
+          "item": "https://efsol.ru/promo/1c-services/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://efsol.ru/promo/1c-services/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какие услуги по 1С оказывает EFSOL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Настройка учета, доработка конфигураций, интеграции, внедрение, консалтинг, абонентское сопровождение и предоставление специалистов 1С. Состав работ зависит от ваших задач."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоят услуги по настройке и сопровождению 1С?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Почасовой тариф — 4 500 ₽ без НДС. Абонентское сопровождение начинается от 37 000 ₽ в месяц за 10 часов без НДС. Проектные работы оцениваются индивидуально."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли заказать одну доработку или интеграцию?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Уточним требования и предложим почасовой или проектный формат в зависимости от объема работ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "С какими конфигурациями 1С вы работаете?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "С основными решениями 1С: ERP, КА, Бухгалтерией, УТ, ЗУП, Документооборотом, Управлением холдингом, УНФ и Розницей. Возможность работы с отраслевыми и нетиповыми конфигурациями уточняем по задаче."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли подключиться к 1С после другого подрядчика?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Изучаем действующую конфигурацию, настройки, документацию и накопленные задачи. Согласуем порядок доступа и работ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли настроить 1С без доработки конфигурации?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Сначала проверяем возможности типового функционала. Если их недостаточно, предлагаем изменения с учетом дальнейших обновлений и сопровождения."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как оценивается внедрение 1С?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Определяем требования, обследуем процессы и текущую систему, согласуем объем, трудоемкость, сроки и стоимость. Дополнительные работы оцениваются отдельно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли привлечь программиста или консультанта 1С в свою команду?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Предоставляем специалистов в формате аутстаффинга FULL-TIME или MIX-TIME. Подбираем компетенции и согласуем загрузку."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем функциональное сопровождение отличается от технического обслуживания 1С?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Функциональное сопровождение связано с учетными процессами, настройкой, разработкой и консультациями. Серверы, резервное копирование, мониторинг и доступность системы относятся к техническому обслуживанию."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как контролировать расходы на сопровождение 1С?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Трудоемкость разработки согласовывается заранее, консультации учитываются по факту оказания услуг. В абонцентре фиксируются статусы, приоритеты, сроки и результат задач. Отчет о выполненных работах предоставляется для ежемесячного актирования."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как закрепляются SLA и гарантии?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Условия SLA, гарантийные обязательства и порядок приемки согласовываются в договоре с учетом формата сотрудничества."
+          }
+        }
+      ]
+    }
+  ]
+}</script><meta name="robots" content="noindex, nofollow">
+</head><body>
+<header class="header"><div class="wrap"><a aria-label="EFSOL, главная" class="brand" href="https://efsol.ru/"><span>EF</span>SOL</a><nav aria-label="Навигация по странице" class="nav"><a href="#services">Услуги</a><a href="#configurations">Конфигурации</a><a href="#process">Как работаем</a><a href="#pricing">Стоимость</a></nav><button class="btn" data-task="Оценка задачи по услугам 1С">Получить оценку</button></div></header><nav aria-label="Хлебные крошки" class="wrap breadcrumb"><a href="https://efsol.ru/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Услуги 1С для бизнеса</span></nav>
+<main>
+
+
+
+
+
+
+
+
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">EFSOL · Официальный партнер 1С</div><h1>Услуги 1С для бизнеса</h1><p class="lead">Настраиваем, внедряем, дорабатываем и сопровождаем 1С. Подключаемся к отдельным задачам и комплексным проектам.</p><ul class="checklist hero-check"><li>Оцениваем трудоемкость разработки до начала работ</li><li>Подбираем специалистов под вашу задачу</li><li>Закрепляем SLA и гарантии в договоре</li><li>Отчитываемся по выполненным работам</li></ul><div class="actions"><button class="btn" data-task="Оценка работ по 1С">Получить оценку работ <span aria-hidden="true">→</span></button></div><a class="plainlink" href="#pricing">Стоимость и форматы работы ↓</a></div><div aria-label="Схема услуг EFSOL: учет и отчетность, бизнес-процессы, интеграции и новые возможности 1С" class="hero-visual" role="img"><div class="visual-head"><span><span class="dot"></span>Единая команда EFSOL</span><span>Услуги 1С</span></div><div class="hub"><strong>1С</strong><span>Ваша учетная система</span></div><div class="branch"><div class="node"><b>01</b>Учет и отчетность</div><div class="node"><b>02</b>Бизнес-процессы</div><div class="node"><b>03</b>Интеграции систем</div><div class="node"><b>04</b>Новые возможности</div></div><div class="visual-footer">Консультанты · Аналитики · Разработчики · Архитекторы</div></div></div></section><div class="proof"><div class="wrap proof-grid"><div class="proof-item"><strong>С 2004 года</strong><span>работаем на рынке 1С</span></div><div class="proof-item"><strong>5 000+</strong><span>клиентов EFSOL</span></div><div class="proof-item"><strong>100+</strong><span>сертифицированных специалистов 1С в штате</span></div><div class="proof-item"><strong>1С:Центр ERP</strong><span>статус партнера</span></div></div></div><section class="section soft" id="situations"><div class="wrap"><div class="eyebrow">Начните с вашей ситуации</div><h2>С какой задачей вы столкнулись?</h2><p class="lead">Выберите, что сейчас важно для вашей компании.</p><div class="scenario-layout"><div aria-label="Выбор задачи" class="scenario-tabs" role="group"><button aria-controls="scenario-change" aria-pressed="true" class="scenario-tab" data-scenario="change" type="button"><span>Хотим сменить подрядчика</span><span aria-hidden="true">→</span></button><button aria-controls="scenario-backlog" aria-pressed="false" class="scenario-tab" data-scenario="backlog" type="button"><span>Накопились задачи по 1С</span><span aria-hidden="true">→</span></button><button aria-controls="scenario-team" aria-pressed="false" class="scenario-tab" data-scenario="team" type="button"><span>Не хватает специалистов</span><span aria-hidden="true">→</span></button><button aria-controls="scenario-process" aria-pressed="false" class="scenario-tab" data-scenario="process" type="button"><span>Нужно автоматизировать процессы</span><span aria-hidden="true">→</span></button><button aria-controls="scenario-implementation" aria-pressed="false" class="scenario-tab" data-scenario="implementation" type="button"><span>Планируем внедрение или переход</span><span aria-hidden="true">→</span></button></div><div class="scenario-panels"><article class="scenario-panel" id="scenario-change"><div class="eyebrow">Как мы поможем</div><h3>Хотим сменить подрядчика</h3><p>Изучим действующую конфигурацию, документацию и незавершенные задачи. Согласуем порядок передачи работ.</p><div class="scenario-result"><span>Следующий шаг</span><strong>План перехода на сопровождение</strong></div><button class="btn" data-context-scenario="change" data-task="Хотим сменить подрядчика">Обсудить переход →</button></article><article class="scenario-panel" hidden="" id="scenario-backlog"><div class="eyebrow">Как мы поможем</div><h3>Накопились задачи по 1С</h3><p>Разберем список задач, определим приоритеты и оценим трудоемкость разработки.</p><div class="scenario-result"><span>Следующий шаг</span><strong>План и оценка работ</strong></div><button class="btn" data-context-scenario="backlog" data-task="Накопились задачи по 1С">Получить оценку задач →</button></article><article class="scenario-panel" hidden="" id="scenario-team"><div class="eyebrow">Как мы поможем</div><h3>Не хватает специалистов</h3><p>Подберем программиста или консультанта 1С под требования проекта.</p><div class="scenario-result"><span>Следующий шаг</span><strong>Подбор профильного специалиста</strong></div><button class="btn" data-context-scenario="team" data-task="Не хватает специалистов">Подобрать специалиста →</button></article><article class="scenario-panel" hidden="" id="scenario-process"><div class="eyebrow">Как мы поможем</div><h3>Нужно автоматизировать процессы</h3><p>Уточним требования, проверим возможности типового функционала и определим необходимость разработки.</p><div class="scenario-result"><span>Следующий шаг</span><strong>Предложение по реализации задачи</strong></div><button class="btn" data-context-scenario="process" data-task="Нужно автоматизировать процессы">Обсудить процесс →</button></article><article class="scenario-panel" hidden="" id="scenario-implementation"><div class="eyebrow">Как мы поможем</div><h3>Планируем внедрение или переход</h3><p>Уточним состав данных, требования, конфигурацию и этапы проекта.</p><div class="scenario-result"><span>Следующий шаг</span><strong>Предварительная оценка проекта</strong></div><button class="btn" data-context-scenario="implementation" data-task="Планируем внедрение или переход">Оценить проект →</button></article></div></div></div></section><section class="section" id="services"><div class="wrap"><div class="eyebrow">Услуги</div><h2>Услуги по настройке, доработке и внедрению 1С</h2><p class="lead">Подключаемся к действующей системе, решаем накопленные задачи или запускаем новый участок учета. Подбираем решение под ваш бизнес-процесс и конфигурацию.</p><div class="service-list"><article class="service-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" fill="white" r="2"></circle><circle cx="16" cy="12" fill="white" r="2"></circle><circle cx="10" cy="18" fill="white" r="2"></circle></svg></span><div><h3>Настройка и консалтинг 1С</h3><p>Настраиваем типовые возможности, разрабатываем учетные политики, бюджетные модели и правила ведения учета.</p></div></article><article class="service-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"></path></svg></span><div><h3>Доработка и разработка 1С</h3><p>Разрабатываем отчеты, обработки, документы, расширения и новые функции по согласованной задаче.</p></div></article><article class="service-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><rect height="5" rx="1" width="6" x="9" y="3"></rect><rect height="5" rx="1" width="6" x="2" y="16"></rect><rect height="5" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4M5 16v-4h14v4"></path></svg></span><div><h3>Интеграции и обмены</h3><p>Связываем конфигурации 1С с CRM, сайтами, ЭДО и другими системами. Настраиваем правила передачи данных.</p></div></article><article class="service-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 6 6"></path></svg></span><div><h3>Функциональный аудит</h3><p>Изучаем учетные процессы, настройки и накопленные доработки, выявляем ограничения.</p></div></article><article class="service-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"></path></svg></span><div><h3>Внедрение новых участков и переход на 1С</h3><p>Обследуем процесс, проектируем решение, переносим данные и обучаем пользователей.</p></div></article><article class="service-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"></path></svg></span><div><h3>Функциональное сопровождение</h3><p>Консультируем пользователей, разбираем ошибки учета, адаптируем доработки при изменениях и релизах.</p></div></article></div><div class="integration-feature"><div class="integration-copy"><h3>Связываем 1С с вашими системами</h3><p>Настраиваем обмен данными между конфигурациями, внешними сервисами и бизнес-приложениями.</p></div><div aria-label="Схема двусторонних обменов между 1С, CRM, интернет-магазином, ЭДО и другими конфигурациями" class="integration-map" role="img"><svg class="connectors" preserveaspectratio="none" viewBox="0 0 400 260"><path d="M200 130 85 50M200 130 315 50M200 130 85 210M200 130 315 210" fill="none" stroke="#f3d935" stroke-dasharray="5 5" stroke-width="2"></path></svg><div class="map-center">1С</div><div class="map-node mn1"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"></path></svg></span>CRM</div><div class="map-node mn2"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6m3 13h.01M18 20h.01"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg></span>Сайт</div><div class="map-node mn3"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"></path></svg></span>ЭДО</div><div class="map-node mn4"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"></path></svg></span>Другие 1С</div></div></div></div></section><section class="section soft" id="business-processes"><div class="wrap"><div class="eyebrow">Бизнес-процессы</div><h2>Какие задачи бизнеса решаем в 1С</h2><p class="lead">Примеры задач, которые решаем в зависимости от конфигурации и потребностей вашей компании.</p><div class="department-grid"><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"></path></svg></span><div><h3>Бухгалтерия</h3><p>Закрытие месяца, сверка данных, первичные документы и регламентированная отчетность.</p></div></article><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 21V10l6-4v5l6-5v5l6-4v14zM7 16h2m3 0h2m3 0h2M17 9V3h3v5"></path></svg></span><div><h3>Производство</h3><p>Планирование выпуска, потребность в материалах, учет затрат и расчет себестоимости.</p></div></article><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><rect height="15" rx="2" width="18" x="3" y="5"></rect><path d="M3 7V5l14-3v3m4 6h-5a2 2 0 0 0 0 4h5"></path></svg></span><div><h3>Финансы</h3><p>Бюджетирование, платежный календарь, казначейство и управленческая отчетность.</p></div></article><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M7 21V11h10v10M7 15h10M7 18h10"></path></svg></span><div><h3>Склад и логистика</h3><p>Остатки, резервирование, перемещения, управление запасами.</p></div></article><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6m3 13h.01M18 20h.01"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg></span><div><h3>Продажи и закупки</h3><p>Заказы, цены, взаиморасчеты, обмен с CRM и интернет-магазином.</p></div></article><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"></path></svg></span><div><h3>Кадры и зарплата</h3><p>Начисления, удержания, кадровые документы и отчетность.</p></div></article><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"></path></svg></span><div><h3>Документооборот</h3><p>Маршруты согласования, поручения и контроль исполнения.</p></div></article><article class="department"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><rect height="5" rx="1" width="6" x="9" y="3"></rect><rect height="5" rx="1" width="6" x="2" y="16"></rect><rect height="5" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4M5 16v-4h14v4"></path></svg></span><div><h3>ИТ-департамент</h3><p>Интеграции, архитектура, развитие конфигураций, усиление команды.</p></div></article></div><div class="actions"><button class="btn" data-task="Автоматизация бизнес-процесса в 1С">Обсудить мой процесс <span aria-hidden="true">→</span></button></div></div></section><section class="section" id="pricing"><div class="wrap"><div class="eyebrow">Форматы сотрудничества</div><h2>Стоимость услуг 1С</h2><p class="lead">Подберите формат под объем задач, регулярность обращений и состав вашей команды.</p><div class="prices price-formats"><article class="price-card"><div class="price-kicker">Регулярно возникают задачи по 1С</div><h3>Абонентское сопровождение</h3><div class="amount">37 000 ₽<span>/мес.</span></div><p class="rate-detail">10 часов · 3 700 ₽/час · без НДС</p><p>Консультации пользователей, настройка, доработка и учет задач в абонцентре.</p><button class="btn" data-format="subscription" data-task="Абонентское сопровождение 1С">Подобрать тариф →</button><a class="plainlink tariff-link" href="#subscription-tariffs">Посмотреть тарифы ↓</a></article><article class="price-card"><div class="price-kicker">Есть конкретная задача или проект</div><h3>Разовые и проектные работы</h3><div class="amount">4 500 ₽<span>/час</span></div><p class="rate-detail">Почасовой тариф · без НДС</p><p>Крупные доработки, интеграции, внедрение и переход на новые редакции оцениваем по объему работ.</p><button class="btn secondary" data-format="project" data-task="Оценка проектных работ 1С">Получить оценку →</button></article><article class="price-card"><div class="price-kicker">Нужно усилить свою команду</div><h3>Аутстаффинг 1С</h3><div class="amount">3 100 ₽<span>/час</span></div><p class="rate-detail">FULL-TIME · от одного месяца</p><p>Программисты и консультанты 1С. Частичная загрузка возможна в формате MIX-TIME от 10 часов.</p><button class="btn secondary" data-format="outstaff" data-task="Аутстаффинг специалистов 1С">Подобрать специалиста →</button><a class="plainlink" href="#outstaff-details">Условия аутстаффинга ↓</a></article></div><div class="calc-box" id="tariff-calculator"><div><div class="eyebrow">Калькулятор тарифа</div><h3>Сколько часов в месяц вам нужно?</h3><p>Выберите объем абонентского пакета. Стоимость рассчитана по действующей тарифной сетке из КП.</p><fieldset class="calc-options"><legend class="sr-only">Количество часов</legend><label><input checked="" name="plan-choice" type="radio" value="0"/><span>10 ч</span></label><label><input name="plan-choice" type="radio" value="1"/><span>20 ч</span></label><label><input name="plan-choice" type="radio" value="2"/><span>30 ч</span></label><label><input name="plan-choice" type="radio" value="3"/><span>50 ч</span></label><label><input name="plan-choice" type="radio" value="4"/><span>160 ч</span></label></fieldset><p class="small">Консультации учитываются по факту. Разработка предварительно согласовывается.</p></div><div aria-live="polite" class="calc-result"><span id="calc-name">Специалист</span><strong id="calc-total">37 000 ₽/мес.</strong><p id="calc-detail">10 часов · 3 700 ₽/час · без НДС</p><button class="btn" data-format="subscription" data-hours="10" data-price="37000" data-tariff="Специалист" data-task="Абонентское сопровождение: Специалист, 10 часов/мес., 37 000 ₽ без НДС" id="calc-cta">Обсудить выбранный тариф →</button></div></div><details class="tariff-details" id="subscription-tariffs"><summary>Все тарифы абонентского сопровождения</summary><div aria-label="Тарифы абонентского сопровождения" class="tariff-grid"><div><strong>Специалист</strong><b>37 000 ₽</b><span>10 ч/мес. · 3 700 ₽/ч</span></div><div><strong>Профессионал</strong><b>72 000 ₽</b><span>20 ч/мес. · 3 600 ₽/ч</span></div><div><strong>Эксперт</strong><b>105 000 ₽</b><span>30 ч/мес. · 3 500 ₽/ч</span></div><div><strong>VIP</strong><b>165 000 ₽</b><span>50 ч/мес. · 3 300 ₽/ч</span></div><div><strong>Полная занятость</strong><b>496 000 ₽</b><span>160 ч/мес. · 3 100 ₽/ч</span></div><div><strong>Почасовой</strong><b>4 500 ₽/ч</b><span>Без абонентского пакета</span></div></div><p class="small">Цены без НДС. Часы сверх тарифа в первый месяц оплачиваются по ставке выбранного тарифа, далее — по почасовой ставке.</p></details><details class="tariff-details" id="outstaff-details"><summary>FULL-TIME и MIX-TIME: условия аутстаффинга</summary><div class="outstaff-grid"><div><h3>FULL-TIME</h3><p>Полный рабочий день, удаленно. Минимальная загрузка — один месяц. Возможен выезд на площадку заказчика.</p></div><div><h3>MIX-TIME</h3><p>Удаленная занятость от 25% до 100%, минимум 10 часов. Ставку и условия согласуем при подборе специалиста.</p></div></div><p class="small">Условия оплаты и учета НДС по аутстаффингу уточняются при согласовании договора.</p></details><div class="estimate-note"><strong>Как рассчитываем стоимость проекта</strong><p>Уточняем текущую систему, состав данных, требования и бизнес-процессы. Подготавливаем спецификацию работ, предварительную трудоемкость и сроки. Итоговые условия согласуем после обследования.</p></div></div></section><section class="section dark-section" id="advantages"><div class="wrap"><div class="eyebrow">Наш подход</div><h2>Почему задачи по 1С доверяют EFSOL</h2><p class="lead">Опираемся на предметную экспертизу, проектный подход и методику изменений типовых конфигураций.</p><div class="approach-list"><article class="approach-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" fill="white" r="2"></circle><circle cx="16" cy="12" fill="white" r="2"></circle><circle cx="10" cy="18" fill="white" r="2"></circle></svg></span><h3>Сначала настройка, затем код</h3><p>Проверяем, можно ли решить задачу типовыми средствами. Разработка подключается, когда настроек недостаточно.</p></article><article class="approach-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg></span><h3>Контроль сроков и бюджета</h3><p>Фиксируем приоритеты и задачи в абонцентре. Разработку оцениваем заранее, консультации учитываем по факту.</p></article><article class="approach-row"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6zM8 12l3 3 5-6"></path></svg></span><h3>Ответственность за качество</h3><p>Согласуем порядок тестирования, приемки и условия исправления замечаний. SLA и гарантии фиксируются в договоре в зависимости от формата работ.</p></article></div></div></section><section class="section" id="experience"><div class="wrap"><div class="eyebrow">Компетенции EFSOL</div><h2>Опыт работы с 1С в реальных проектах</h2><p class="lead">Предметная экспертиза и сертифицированные специалисты EFSOL. Посмотрите реальные отзывы о наших проектах и сопровождении.</p><div class="client-proof"><h3>Клиенты EFSOL</h3><div class="client-logos"><div><img alt="Yota" decoding="async" height="212" loading="lazy" src="data:image/webp;base64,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" width="400"/></div><div><img alt="SFT Group" decoding="async" height="75" loading="lazy" src="data:image/webp;base64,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" width="407"/></div><div><img alt="Яндекс" decoding="async" height="107" loading="lazy" src="data:image/webp;base64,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" width="409"/></div><div><img alt="Транснефть" decoding="async" height="149" loading="lazy" src="data:image/webp;base64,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" width="407"/></div><div><img alt="Русский Уголь" decoding="async" height="122" loading="lazy" src="data:image/webp;base64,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" width="212"/></div><div><img alt="РЖД" decoding="async" height="146" loading="lazy" src="data:image/webp;base64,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" width="269"/></div></div><p class="small">Клиенты компании EFSOL по корпоративному портфолио; не только направления услуг 1С.</p></div><div class="case-grid"><article class="case-feature"><div class="case-label">Производство · 1С:ERP · 2019</div><h3>ООО «ФерЭльГам»</h3><div class="case-metric">100+ <span>пользователей 1С на момент проекта</span></div><div class="case-details"><p><strong>Задача.</strong> Обновить доработанную ERP после годового перерыва.</p><p><strong>Результат.</strong> Новая редакция запущена 3 января 2019 года без остановки производства. Доработаны отчеты, автоматизирован обмен документами и справочниками.</p></div><a class="plainlink" href="https://efsol.ru/reviews/farelgam/">Читать отзыв клиента →</a><div aria-hidden="true" class="case-decoration"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M3 21V10l6-4v5l6-5v5l6-4v14zM7 16h2m3 0h2m3 0h2M17 9V3h3v5"></path></svg></span></div></article><div class="case-side"><article class="case-mini"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"></path></svg></span><div class="case-label">Финансы · 1С:Бухгалтерия КОРП / БИТ.ФИНАНС</div><h3>Компания «МАЙ»</h3><p>Сопровождение более 70 пользователей на момент проекта: консультации, настройка, доработка учетной системы, устранение ошибок и обучение.</p><a class="plainlink" href="https://efsol.ru/reviews/may-foods-service/">Читать отзыв клиента →</a></article></div></div><div class="portfolio-grid"><article class="case-mini"><div class="case-label">1С:Документооборот КОРП · Телевещание</div><h3>Электронный документооборот</h3><p>Разработана архитектура, формализованы требования, проведено обучение пользователей, подготовлены инструкции и техническая документация.</p></article><article class="case-mini"><div class="case-label">1С:Документооборот КОРП · Угольная промышленность</div><h3>Электронный архив</h3><p>Разработана архитектура решения, выявлены требования пользователей, подготовлены техническая документация и инструкции.</p></article></div><p class="small">Дополнительные примеры из портфолио специалистов EFSOL. Названия заказчиков не раскрываются.</p><div class="credentials"><div><strong>1С:Центр ERP</strong><span>Компетенции в комплексной автоматизации</span></div><div><strong>500+</strong><span>квалифицированных сотрудников EFSOL</span></div><div><strong>Сертификаты 1С</strong><a href="https://efsol.ru/promo/erp-support/">Лицензии и сертификаты на сайте EFSOL →</a></div><div><strong>ISO 9001:2015</strong><span>Стандарт системы менеджмента качества EFSOL</span></div></div></div></section><section class="section soft" id="process"><div class="wrap"><div class="eyebrow">Абонентское сопровождение</div><h2>Как организуем работу с вашей командой</h2><p class="lead">Задачи передаются через ответственного сотрудника заказчика. Консультант первой линии фиксирует обращения, распределяет их и предоставляет отчеты по выполненным работам.</p><div class="work-diagram"><div class="work-step"><div class="work-role">Заказчик</div><h3>Пользователи 1С</h3><div class="work-tags"><span>Консультации</span><span>Настройка и доработка</span><span>Обновление 1С</span></div><div class="work-bottom">Ответственный за постановку задач</div></div><div aria-hidden="true" class="work-arrow">→</div><div class="work-step work-center"><div class="work-role">EFSOL</div><h3>Консультант первой линии</h3><p>Принимает обращения, определяет приоритет, распределяет задачи.</p><div class="work-bottom">Единая точка взаимодействия</div></div><div aria-hidden="true" class="work-arrow">→</div><div class="work-step"><div class="work-role">EFSOL</div><h3>Профильные специалисты</h3><div class="work-tags"><span>Ведущий программист</span><span>Программист 1С</span><span>Консультант 1С</span></div><div class="work-bottom">Выполнение и сдача работ</div></div></div><div class="work-report"><div><strong>Контроль в абонцентре</strong><p>Видно, что происходит с каждой задачей.</p></div><div class="report-tags"><span>Статус</span><span>Приоритет</span><span>Сроки план/факт</span><span>Комментарии</span><span>Результат</span></div></div><p class="small work-note">Трудоемкость разработки согласовывается предварительно; консультации учитываются по факту оказания услуг. Актирование ежемесячное, по отчету о выполненных работах.</p><div class="evidence-grid"><article class="evidence-card"><div class="eyebrow">Абонентское сопровождение</div><h3>Что видно в абонцентре</h3><div class="evidence-rows"><span>Статус и приоритет</span><b>Новая / принятая / выполненная</b><span>Сроки исполнения</span><b>План и факт</b><span>Описание и комментарии</span><b>Ход выполнения</b><span>Результат</span><b>Отчет о работах</b></div><p class="small">Состав полей по регламенту сопровождения. Это схема, не скриншот реальной заявки.</p></article><article class="evidence-card"><div class="eyebrow">Проектные работы</div><h3>Как выглядит оценка проекта</h3><ol class="estimate-steps"><li>Анализ действующей системы и требований</li><li>Состав работ и трудоемкость по этапам</li><li>Сроки и условия запуска</li><li>Границы проекта и дополнительные работы</li></ol><p class="small">Пример состава спецификации по КП на переход между редакциями 1С:УТ. Итоговая оценка уточняется после обследования.</p><button class="btn secondary" data-format="project" data-task="Предварительная оценка проектных работ">Получить оценку проекта →</button></article></div></div></section><section class="section" id="configurations"><div class="wrap"><div class="eyebrow">Конфигурации 1С</div><h2>С какими конфигурациями 1С работаем</h2><p class="lead">Типовые и доработанные решения. Возможность работы с отраслевыми конфигурациями уточняем по вашей задаче.</p><div class="config-grid">
+<div class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>ERP</b></div><strong>1С:ERP Управление предприятием</strong><a href="https://efsol.ru/promo/erp-support/">Поддержка 1С:ERP →</a></div>
+<div class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>КА</b></div><strong>1С:Комплексная автоматизация</strong><a href="https://efsol.ru/promo/1c-complex-automation-support/">Поддержка 1С:КА →</a></div>
+<div class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>БП</b></div><strong>1С:Бухгалтерия</strong></div>
+<div class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>УТ</b></div><strong>1С:Управление торговлей</strong></div>
+<div class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>ЗУП</b></div><strong>1С:Зарплата и управление персоналом</strong></div>
+<div class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>ДО</b></div><strong>1С:Документооборот</strong><a href="https://efsol.ru/promo/1c-documents-support/">Сопровождение 1С:Документооборот →</a></div>
+<div class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>УХ</b></div><strong>1С:Управление холдингом</strong></div>
+<article class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>УНФ</b></div><strong>1С:Управление нашей фирмой</strong></article><article class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>Р</b></div><strong>1С:Розница</strong></article>
+<article class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>УПП</b></div><strong>1С:УПП</strong></article><article class="config"><div aria-hidden="true" class="config-mark"><span>1С</span><b>ERP.УХ</b></div><strong>1С:ERP. Управление холдингом</strong></article><div class="config other"><div aria-hidden="true" class="config-mark"><span>1С</span><b>1С</b></div><strong>Отраслевые и другие конфигурации 1С</strong><p>В том числе нетиповые решения, 1С:ТОиР и 1С:CRM. Уточним версию и оценим задачу.</p><button class="btn" data-task="Другая конфигурация 1С" style="margin-top:14px;padding:10px 14px;min-height:42px;font-size:14px">Уточнить задачу →</button></div></div></div></section><section class="section soft" id="faq"><div class="wrap"><div class="eyebrow">Вопросы и ответы</div><h2>Частые вопросы об услугах 1С</h2><div class="faq-layout"><div class="faq"><details><summary>Какие услуги по 1С оказывает EFSOL?</summary><p>Настройка учета, доработка конфигураций, интеграции, внедрение, консалтинг, абонентское сопровождение и предоставление специалистов 1С. Состав работ зависит от ваших задач.</p></details><details><summary>Сколько стоят услуги по настройке и сопровождению 1С?</summary><p>Почасовой тариф — 4 500 ₽ без НДС. Абонентское сопровождение начинается от 37 000 ₽ в месяц за 10 часов без НДС. Проектные работы оцениваются индивидуально.</p></details><details><summary>Можно ли заказать одну доработку или интеграцию?</summary><p>Да. Уточним требования и предложим почасовой или проектный формат в зависимости от объема работ.</p></details><details><summary>С какими конфигурациями 1С вы работаете?</summary><p>С основными решениями 1С: ERP, КА, Бухгалтерией, УТ, ЗУП, Документооборотом, Управлением холдингом, УНФ и Розницей. Возможность работы с отраслевыми и нетиповыми конфигурациями уточняем по задаче.</p></details><details><summary>Можно ли подключиться к 1С после другого подрядчика?</summary><p>Да. Изучаем действующую конфигурацию, настройки, документацию и накопленные задачи. Согласуем порядок доступа и работ.</p></details><details><summary>Можно ли настроить 1С без доработки конфигурации?</summary><p>Сначала проверяем возможности типового функционала. Если их недостаточно, предлагаем изменения с учетом дальнейших обновлений и сопровождения.</p></details><details><summary>Как оценивается внедрение 1С?</summary><p>Определяем требования, обследуем процессы и текущую систему, согласуем объем, трудоемкость, сроки и стоимость. Дополнительные работы оцениваются отдельно.</p></details><details><summary>Можно ли привлечь программиста или консультанта 1С в свою команду?</summary><p>Да. Предоставляем специалистов в формате аутстаффинга FULL-TIME или MIX-TIME. Подбираем компетенции и согласуем загрузку.</p></details><details><summary>Чем функциональное сопровождение отличается от технического обслуживания 1С?</summary><p>Функциональное сопровождение связано с учетными процессами, настройкой, разработкой и консультациями. Серверы, резервное копирование, мониторинг и доступность системы относятся к техническому обслуживанию.</p></details><details><summary>Как контролировать расходы на сопровождение 1С?</summary><p>Трудоемкость разработки согласовывается заранее, консультации учитываются по факту оказания услуг. В абонцентре фиксируются статусы, приоритеты, сроки и результат задач. Отчет о выполненных работах предоставляется для ежемесячного актирования.</p></details><details><summary>Как закрепляются SLA и гарантии?</summary><p>Условия SLA, гарантийные обязательства и порядок приемки согласовываются в договоре с учетом формата сотрудничества.</p></details></div><aside class="faq-callout"><span aria-hidden="true" class="vicon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v2"></path></svg></span><h3>Не нашли ответ на свой вопрос?</h3><p>Расскажите о вашей конфигурации и задаче. Подберем формат работы.</p><button class="btn" data-task="Вопрос по услугам 1С">Обсудить задачу →</button></aside></div></div></section><aside class="technical-note" id="technical"><div class="wrap"><div><strong>Нужна помощь с серверами или доступностью 1С?</strong><p>Администрирование, резервное копирование и техническую поддержку предоставляет отдельное направление EFSOL.</p></div><a class="plainlink" href="https://efsol.ru/solutions/service-1c/">Техническое обслуживание 1С →</a></div></aside><section class="cta" id="contact"><div class="wrap"><div><div class="eyebrow" style="color:#4b4300">Начнем с вашей задачи</div><h2>Получите оценку работ по 1С</h2><p class="lead">Расскажите о конфигурации и задаче. Предложим формат сотрудничества и согласуем следующий шаг.</p></div><div class="card"><h3>Запросить оценку</h3><!-- Перед публикацией: заменить форму на корпоративную Elementor; подключить CRM, согласие, UTM и событие Метрики. --><form class="form" data-demo-form=""><label>Имя<input autocomplete="name" name="name" placeholder="Ваше имя" required=""/></label><label>Рабочий email или телефон<input name="contact" placeholder="Как с вами связаться" required=""/></label><label>Какая задача стоит перед вами?<textarea name="task" placeholder="Конфигурация 1С, процесс, что нужно изменить"></textarea></label><label class="consent"><input name="consent" required="" type="checkbox"/><span>Даю согласие на обработку персональных данных для обратной связи в соответствии с <a href="https://efsol.ru/privacy-policy/" rel="noopener" target="_blank">Политикой конфиденциальности</a>.</span></label><button class="btn dark" type="submit">Отправить заявку →</button><div class="status" hidden="" role="status"></div><input name="utm_source" type="hidden"/><input name="utm_medium" type="hidden"/><input name="utm_campaign" type="hidden"/><input name="utm_content" type="hidden"/><input name="utm_term" type="hidden"/><input name="yclid" type="hidden"/><input name="page_url" type="hidden"/><input name="page_title" type="hidden"/><input name="scenario" type="hidden"/><input name="format" type="hidden"/><input name="tariff" type="hidden"/><input name="tariff_hours" type="hidden"/><input name="tariff_price" type="hidden"/><input name="cta_source" type="hidden"/></form><p class="demo-note">Демонстрационная форма: отправка не подключена.</p></div></div></section></main>
+<footer class="foot"><div class="wrap"><span>© EFSOL · <a href="https://efsol.ru/">efsol.ru</a></span><a href="tel:+74952300303">+7 (495) 230-03-03</a><a href="mailto:efsol@efsol.ru">efsol@efsol.ru</a><a href="https://efsol.ru/privacy-policy/">Политика конфиденциальности</a></div></footer>
+<dialog class="modal" id="request"><button aria-label="Закрыть форму" class="close" type="button">×</button><h2>Получить оценку работ</h2><p class="lead">Оставьте контакты и расскажите о своей задаче.</p><!-- Перед публикацией: заменить форму на корпоративную Elementor; подключить CRM, согласие, UTM и событие Метрики. --><form class="form" data-demo-form=""><label>Имя<input autocomplete="name" name="name" placeholder="Ваше имя" required=""/></label><label>Рабочий email или телефон<input name="contact" placeholder="Как с вами связаться" required=""/></label><label>Задача<textarea name="task" placeholder="Конфигурация 1С, процесс, что нужно изменить"></textarea></label><label class="consent"><input name="consent" required="" type="checkbox"/><span>Даю согласие на обработку персональных данных для обратной связи в соответствии с <a href="https://efsol.ru/privacy-policy/" rel="noopener" target="_blank">Политикой конфиденциальности</a>.</span></label><button class="btn" type="submit">Отправить заявку →</button><div class="status" hidden="" role="status"></div><input name="utm_source" type="hidden"/><input name="utm_medium" type="hidden"/><input name="utm_campaign" type="hidden"/><input name="utm_content" type="hidden"/><input name="utm_term" type="hidden"/><input name="yclid" type="hidden"/><input name="page_url" type="hidden"/><input name="page_title" type="hidden"/><input name="scenario" type="hidden"/><input name="format" type="hidden"/><input name="tariff" type="hidden"/><input name="tariff_hours" type="hidden"/><input name="tariff_price" type="hidden"/><input name="cta_source" type="hidden"/></form><p class="demo-note">Демонстрационная форма: отправка не подключена.</p></dialog>
+<script>
+const dialog=document.getElementById('request');
+const plans=[[10, 3700, "Специалист"], [20, 3600, "Профессионал"], [30, 3500, "Эксперт"], [50, 3300, "VIP"], [160, 3100, "Полная занятость"]];
+const num=n=>new Intl.NumberFormat('ru-RU').format(n);
+window.dataLayer=window.dataLayer||[];
+function track(event,props={}){window.dataLayer.push({event,...props});}
+let selectedScenario='change', scenarioChosen=false;
+function context(form,button){const fields={scenario:button?.dataset.contextScenario||(scenarioChosen?selectedScenario:''),format:button?.dataset.format||'',tariff:button?.dataset.tariff||'',tariff_hours:button?.dataset.hours||'',tariff_price:button?.dataset.price||'',cta_source:button?.closest('section')?.id||'hero_or_header'};Object.entries(fields).forEach(([k,v])=>form.elements[k].value=v);return fields;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;const form=dialog.querySelector('form');form.elements.task.value=b.dataset.task;form.querySelector('.status').hidden=true;const fields=context(form,b);track('efsol_cta_click',fields);if(!dialog.open)dialog.showModal();});
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>{selectedScenario=b.dataset.scenario;scenarioChosen=true;document.querySelectorAll('[data-scenario]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.scenario-panel').forEach(x=>x.hidden=x.id!=='scenario-'+selectedScenario);track('efsol_scenario_select',{scenario:selectedScenario});}));
+document.querySelectorAll('[name=plan-choice]').forEach(b=>b.addEventListener('change',()=>{const [hours,rate,name]=plans[Number(b.value)];const price=hours*rate;document.getElementById('calc-name').textContent=name;document.getElementById('calc-total').textContent=num(price)+' ₽/мес.';document.getElementById('calc-detail').textContent=hours+' часов · '+num(rate)+' ₽/час · без НДС';const c=document.getElementById('calc-cta');Object.assign(c.dataset,{task:'Абонентское сопровождение: '+name+', '+hours+' часов/мес., '+num(price)+' ₽ без НДС',tariff:name,hours:String(hours),price:String(price)});track('efsol_tariff_select',{tariff:name,hours,price});}));
+const params=new URLSearchParams(location.search);document.querySelectorAll('[data-demo-form]').forEach(f=>{['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid'].forEach(k=>f.elements[k].value=params.get(k)||'');f.elements.page_url.value=location.href;f.elements.page_title.value=document.title;f.addEventListener('submit',e=>{e.preventDefault();if(!dialog.contains(f))context(f,null);const status=f.querySelector('.status');status.textContent='Это прототип. Данные не отправлены. При публикации необходимо подключить корпоративную форму EFSOL.';status.hidden=false;track('efsol_demo_form_submit',{format:f.elements.format.value,scenario:f.elements.scenario.value,tariff:f.elements.tariff.value});});});
+document.querySelectorAll('a[href="#subscription-tariffs"],a[href="#outstaff-details"]').forEach(link=>link.addEventListener('click',()=>{const details=document.querySelector(link.getAttribute('href'));if(details)details.open=true;}));
+if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){track('efsol_pricing_view');obs.disconnect();}}),{threshold:.15});obs.observe(document.getElementById('pricing'));}
+</script></body></html>
